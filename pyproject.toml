@@ -42,11 +42,11 @@ keywords = [
     "wsgi-server",
 ]
 
-# Minimum supported Python version
-requires-python = ">=3.8"
+# Minimum supported Python version (3.8 reached EOL October 2024)
+requires-python = ">=3.9"
 # All runtime dependencies that must be packaged, pin major version only.
 dependencies = [
-    "botocore",
+    "botocore>=1.12",
     "codetiming~=1.4",
     "orjson~=3.0",
     "pluggy~=1.0",

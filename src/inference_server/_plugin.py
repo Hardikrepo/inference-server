@@ -55,7 +55,7 @@ def model_fn(model_dir: str) -> ModelType:
 @hookspec(firstresult=True)
 def ping_fn(model: ModelType) -> bool:
     """
-    A functions wich indicates whether the web application is up and running.
+    A function which indicates whether the web application is up and running.
 
     In most cases, there is no need to implement this function as the default implementation simply returns ``True``.
     Such an implementation simply confirms that the model is initialized correctly using the :func:`model_fn` and that
@@ -105,9 +105,9 @@ def predict_fn(data: DataType, model: ModelType) -> PredictionType:
 @hookspec(firstresult=True)
 def output_fn(prediction: PredictionType, accept: werkzeug.datastructures.MIMEAccept) -> Tuple[bytes, str]:
     """
-    A function which seriazizes and returns the prediction as bytes along with the corresponding MIME type.
+    A function which serializes and returns the prediction as bytes along with the corresponding MIME type.
 
-    The returned data would typically be JSON bytes (MIME type ``aplication/json``), but in theory this could be any
+    The returned data would typically be JSON bytes (MIME type ``application/json``), but in theory this could be any
     serialization format as long as the application which invokes the prediction *accepts* this type. The
     :func:`output_fn` implementation should therefore compare the ``accept`` argument value with the implemented
     serialization format(s).

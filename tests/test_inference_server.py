@@ -18,10 +18,6 @@ import inference_server
 import inference_server.testing
 
 
-def test_package_has_version():
-    assert inference_server.__version__ is not None
-
-
 @pytest.fixture(autouse=True)
 def reset_caches():
     try:

@@ -31,11 +31,7 @@ from inference_server._plugin import hook as plugin_hook
 if TYPE_CHECKING:
     from _typeshed.wsgi import WSGIApplication
 
-try:
-    from importlib import metadata
-except ImportError:  # pragma: no cover
-    # Python < 3.8
-    import importlib_metadata as metadata  # type: ignore
+from importlib import metadata
 
 __all__ = (
     "BatchStrategy",
@@ -118,7 +114,7 @@ def _handle_invocations(request: werkzeug.Request) -> werkzeug.Response:
 
 def _handle_ping(request: werkzeug.Request) -> werkzeug.Response:
     """
-    Handle an incoming ping HEAD request
+    Handle an incoming ping GET request
 
     :param request: HTTP request data
     """
